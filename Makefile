@@ -99,6 +99,7 @@ pardirs += statsTalks
 ## practice.handouts.docx: practice.handouts.tex
 
 practice.merged: practice.txt practice.students.txt
+## diff practice.merged practice.txt ##
 ## mv -f practice.merged practice.txt ##
 
 ######################################################################
