@@ -1,0 +1,437 @@
+UNIT 6: Extensions
+
+----------------------------------------------------------------------
+
+Overview
+
+	The linear model is a powerful machine
+
+		Many predictors, of many types, with honest CIs
+
+	This unit: two simple ways to stretch it
+
+		Responses that can't be normal: \textbf{generalized linear models}
+
+		Observations that aren't independent: \textbf{random effects}
+
+	Basic principles and simple examples
+
+		Each of these is a whole course
+
+----------------------------------------------------------------------
+
+TSEC Generalized linear models
+
+----------------------------------------------------------------------
+
+The linear-model machine
+
+	Predictors are combined into a \textbf{linear predictor}
+
+		$\eta = b_0 + b_1 x_1 + b_2 x_2 + \ldots$
+
+	$\eta$ can be any number
+
+	In a linear model, $\eta$ is the expected value of $y$
+
+		And the noise is normal, with constant variance
+
+----------------------------------------------------------------------
+
+Smoking as a response
+
+	We used smoking as a \emph{predictor} of lung capacity
+
+	Now ask: which children smoke?
+
+		The response is yes (1) or no (0)
+
+	What goes wrong if we use lm?
+
+		ANS Predicted probabilities below 0 (young children) and above 1 (old ones)
+
+		ANS Variance isn't constant: it's biggest near $p=0.5$
+
+		ANS Residuals can't look normal: the data are only 0s and 1s
+
+----------------------------------------------------------------------
+
+Constrained responses
+
+	Probabilities are between 0 and 1
+
+	Counts can't be negative
+
+	A straight line will eventually hit a wall
+
+	We want the machine to work on an \textbf{unconstrained} scale
+
+		ANS Where any value of $\eta$ makes sense
+
+----------------------------------------------------------------------
+
+Link functions
+
+	A \textbf{link function} translates the expected value to an unconstrained scale
+
+		We fit the linear model on that scale
+
+	The \textbf{inverse link} translates back
+
+	How is this different from transforming the data?
+
+		ANS We transform the \emph{expected value}, not the observations
+
+		ANS We can't take the log odds of a single 0 or 1
+
+----------------------------------------------------------------------
+
+Odds and log odds
+
+	Probability $p$: between 0 and 1
+
+	Odds $p/(1-p)$: between 0 and $\infty$
+
+	Log odds $\log(p/(1-p))$: anything
+
+	If $p = 0.5$, what are the odds and log odds?
+
+		ANS Odds 1; log odds 0
+
+	If $p = 0.2$?
+
+		ANS Odds 1/4; log odds about $-1.4$
+
+	The log-odds function is called the \textbf{logit}; its inverse is the \textbf{logistic}
+
+		ANS \texttt{qlogis} and \texttt{plogis} in R
+
+----------------------------------------------------------------------
+
+Why log odds?
+
+	Symmetric: the log odds of not smoking is minus the log odds of smoking
+
+	Effects on the linear scale multiply the odds
+
+		ANS Familiar from betting
+
+	When $p$ is small, odds $\approx p$
+
+		ANS So effects are approximately proportional changes in risk
+
+----------------------------------------------------------------------
+
+TSS Logistic regression
+
+	\texttt{glm(currentSmoker $\sim$ sex*age, family=binomial, data=children)}
+
+	The \textbf{family} specifies two things
+
+		ANS The link (logit, by default)
+
+		ANS The noise model (binomial)
+
+	Coefficients are on the log-odds scale
+
+	Example: smoke.R
+
+----------------------------------------------------------------------
+
+Smoking results
+
+	Age slope: about 0.5 on the log-odds scale
+
+	What does this mean?
+
+		ANS Odds are multiplied by $e^{0.5} \approx 1.65$ each year
+
+		ANS About 65% higher odds for each year of age
+
+	Is this a constant change in probability?
+
+		ANS No: tiny at age 6, large at age 14
+
+----------------------------------------------------------------------
+
+Two scales
+
+	Log-odds scale: straight lines
+
+		This is where the model is fit, and where CIs are computed
+
+	Probability scale: S-shaped curves
+
+		Usually what people care about
+
+	Compute on the link scale, then back-transform
+
+		Including the ends of the CIs
+
+----------------------------------------------------------------------
+
+Main effects again
+
+	The model has an interaction between sex and age
+
+	The \texttt{sexmale} coefficient is the difference at age 0
+
+		ANS A meaningless extrapolation, with a huge CI
+
+	Centering age: difference at the mean age (about 10)
+
+		ANS Boys have lower log odds: $-0.73$ (CI $-1.62$, $0.11$)
+
+	But almost nobody smokes at age 10
+
+----------------------------------------------------------------------
+
+Population-level effects
+
+	Alternative: predict every child as a girl and as a boy, and average the differences
+
+	On the log-odds scale, this matches centering
+
+		ANS Because the model is linear on that scale
+
+	On the probability scale, it doesn't
+
+		ANS Average over the children: 5.4 percentage points lower
+
+		ANS At the mean age: 3.3 percentage points lower
+
+		ANS The average of a curve isn't the curve at the average
+
+	COMMENT Which to emphasize, and how to get a CI on the probability scale: TBD
+
+----------------------------------------------------------------------
+
+Interactions and scale (again)
+
+	On the log-odds scale, the lines for girls and boys are nearly parallel
+
+	On the probability scale, the gap grows with age
+
+	Is there an interaction?
+
+		ANS Depends on the scale
+
+		ANS The model says: not much, on the scale where it was fit
+
+----------------------------------------------------------------------
+
+Other links
+
+	Counts: \textbf{log} link, Poisson family
+
+		ANS Machine works on the log scale; effects multiply the expected count
+
+	The same idea every time
+
+		Fit on an unconstrained scale
+
+		Translate back for interpretation
+
+----------------------------------------------------------------------
+
+TSS Dispersion
+
+	A linear model estimates the variance separately from the mean
+
+	A binomial model doesn't
+
+		Variance is determined by the mean: $p(1-p)/N$
+
+	This is powerful when it's true
+
+		ANS When is it true?
+
+----------------------------------------------------------------------
+
+When is the binomial right?
+
+	Independent trials with the same probability
+
+		ANS Mendelian segregation in a cross
+
+		ANS Random sampling from a large, well-mixed population
+
+	What about biological units: plots, tanks, nests, litters?
+
+		ANS Units differ in ways we didn't measure
+
+		ANS Individuals in the same unit share things
+
+----------------------------------------------------------------------
+
+Overdispersion
+
+	More variation than the binomial predicts
+
+	A binomial model will be over-confident
+
+		ANS CIs too narrow, P values too small
+
+	\textbf{Quasibinomial}: estimate a dispersion factor $\phi$ from the data
+
+		Standard errors are multiplied by $\sqrt\phi$
+
+		ANS Estimates don't change; only the uncertainty does
+
+----------------------------------------------------------------------
+
+Example: rodent sex ratios
+
+	Portal rodent data: thousands of animals caught on 24 plots
+
+		Plots have treatments (e.g., kangaroo-rat exclosures)
+
+	Does the proportion of females differ on exclosure plots?
+
+	Binomial: SE 0.024, $P \approx 10^{-18}$
+
+	Quasibinomial: $\phi \approx 5.6$, SE 0.056, $P \approx 0.001$
+
+	What changed?
+
+		ANS The estimate is the same
+
+		ANS The unit of replication: about 33,000 animals vs.~24 plots
+
+	Example: rodentSex.R
+
+----------------------------------------------------------------------
+
+Choosing a noise model
+
+	Don't test for overdispersion and then decide
+
+		ANS That's accepting the null hypothesis
+
+	Decide based on mechanism, before looking
+
+	For counts out of $N>1$: quasibinomial is a sensible default
+
+		ANS Little cost if the binomial was right; big benefit if it wasn't
+
+	For 0/1 data (like smoking), dispersion can't be estimated
+
+		ANS Each observation is a single trial
+
+		ANS Grouping needs a different approach
+
+----------------------------------------------------------------------
+
+TSEC Random effects
+
+----------------------------------------------------------------------
+
+Pseudoreplication again
+
+	Fish tanks: 2 diets, 4 tanks per diet, 10 fish per tank
+
+		Diet is applied to tanks
+
+	\texttt{lm(growth $\sim$ diet)} on all 80 fish
+
+		ANS Pretends there are 80 independent replicates
+
+	How many independent replicates are there?
+
+		ANS 8 tanks (4 per treatment)
+
+	Why does it matter?
+
+		ANS Tanks differ: fish in the same tank share temperature, light, water, \ldots
+
+----------------------------------------------------------------------
+
+A simple fix
+
+	Average each tank, then use lm on the 8 tank means
+
+	This is valid, and often a good choice
+
+	When does it lose information?
+
+		ANS Unbalanced designs (different numbers of fish per tank)
+
+		ANS Predictors measured on individual fish (e.g., starting size)
+
+----------------------------------------------------------------------
+
+Random effects
+
+	Treat tanks as a random sample from a population of possible tanks
+
+	Each tank gets its own deviation
+
+		We estimate the \emph{variance} of these deviations
+
+		Not a separate parameter for each tank
+
+	\texttt{lmer(growth $\sim$ diet + (1|tank))} (lme4 package)
+
+	For a balanced design, about the same answer as tank means
+
+----------------------------------------------------------------------
+
+Fixed or random?
+
+	\textbf{Fixed}: we care about each level
+
+		ANS Sex, diet, species
+
+	\textbf{Random}: levels are a sample, and we want to generalize beyond them
+
+		ANS Tanks, plots, schools, individuals measured repeatedly
+
+	Need enough levels to estimate a variance
+
+		ANS At least 5 or so
+
+----------------------------------------------------------------------
+
+Checking with simulation
+
+	fishTanks.R: make up data with real tank-to-tank variation
+
+	How often does each method's 95% CI contain the true effect?
+
+		ANS Analyzing every fish with lm: much less than 95%
+
+		ANS Tank means or random effects: about 95%
+
+	COMMENT Virtual lecture
+
+----------------------------------------------------------------------
+
+Putting it together
+
+	Link functions and random effects can be combined
+
+		\textbf{Generalized linear mixed models} (GLMMs)
+
+	\texttt{glmer(cbind(females, males) $\sim$ treatment + (1|plot), family=binomial)}
+
+	Quasibinomial is a quick version of this idea for counts
+
+		ANS Treats the plots as the units of replication
+
+----------------------------------------------------------------------
+
+Summary
+
+	Let the linear-model machine work on an unconstrained scale
+
+		Link functions translate back and forth
+
+	The noise model matters
+
+		Binomial assumes independent trials; quasibinomial is a sensible default for counts
+
+	Ask what the unit of replication is
+
+		Summarize, or use random effects
+
+	Independence matters most
