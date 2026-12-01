@@ -104,17 +104,17 @@ practice.merged: practice.txt practice.students.txt
 
 ######################################################################
 
-## generalized.draft.pdf: generalized.txt generalized.md
-## generalized.draft.pdf: generalized.txt generalized.students.txt
-## generalized.draft.pdf: generalized.txt generalized.draft.tex 
-## generalized.final.pdf: generalized.txt generalized.students.txt
-## generalized.handouts.pdf: generalized.txt
-## generalized.complete.pdf: generalized.txt
-## generalized.handouts.docx: generalized.handouts.tex
+## extensions.draft.pdf: extensions.txt extensions.md
+## extensions.draft.pdf: extensions.txt extensions.students.txt
+## extensions.draft.pdf: extensions.txt extensions.draft.tex 
+## extensions.final.pdf: extensions.txt extensions.students.txt
+## extensions.handouts.pdf: extensions.txt
+## extensions.complete.pdf: extensions.txt
+## extensions.handouts.docx: extensions.handouts.tex
 
-## generalized.merged: generalized.txt generalized.students.txt
+## extensions.merged: extensions.txt extensions.students.txt
 
-## mv -f generalized.merged generalized.txt ##
+## mv -f extensions.merged extensions.txt ##
 
 ######################################################################
 

@@ -36,7 +36,7 @@ Prediction vs.~inference
 
 		Dropping predictors that don't look important (significance, or “information criteria” like AIC)
 
-		OLDANS Bad for frequentism, lead to over-confidence
+		ANS Bad for frequentism, lead to over-confidence
 
 	This course will focus on inference, not prediction
 
@@ -46,11 +46,11 @@ Example
 
 	If we want to use a small data set to figure out how to estimate lung capacity without measuring it, we might drop age or height 
 
-		OLDANS Prediction
+		ANS Prediction
 
 	If we want to understand the effect of height, we can't drop age.
 
-		OLDANS Inference
+		ANS Inference
 
 ----------------------------------------------------------------------
 
@@ -508,7 +508,7 @@ Sign and magnitude errors
 
 	Sign: how often does a significant estimate have the wrong sign?
 
-	Example: lowPower.R
+	Example: powerTest.R
 
 ----------------------------------------------------------------------
 
@@ -520,9 +520,7 @@ The winner's curse
 
 	First reports tend to be the biggest
 
-	Later estimates shrink, without anything having changed
-
-		Regression to the mean
+	Later estimates tend to shrink, without anything having changed
 
 ----------------------------------------------------------------------
 
@@ -538,23 +536,27 @@ Publication bias
 
 ----------------------------------------------------------------------
 
-TSEC Base rates and false discoveries
-
-	A P value tells us about the data, given a hypothetical
-
-	We want to know about the world, given the data
-
-	These aren't the same thing, and you need more information to get from one to the other
-
-	Key extra information: how plausible was this before we looked?
+EXTRA TSEC Base rates and false discoveries
 
 ----------------------------------------------------------------------
 
-Screening example
+Base rates and false discoveries
+
+	P values are a way of distilling what our \emph{data} says about the real world
+
+	They do \emph{not} provide real-world probabilities.
+
+	What if we did 1000 careful, observational studies to investigate whether weather was correlated with day-of-the-week?
+
+		ANS Around 50 of them would find significant patterns, by frequentist standards.
+
+----------------------------------------------------------------------
+
+EXTRA Screening example
 
 	A disease affects 1% of people; the test catches 90% of cases, and wrongly flags 5% of healthy people
 
-	You test positive. How worried should you be?
+	A randomly selected person tests positive. What is the probability that they have the disease
 
 		ANS Of 1000 people: 10 sick, 9 flagged; 990 healthy, about 50 flagged
 
@@ -562,11 +564,9 @@ Screening example
 
 	Most people guess much higher
 
-	Counting people works better than using formulas
-
 ----------------------------------------------------------------------
 
-Simple Bayesian logic
+EXTRA Simple Bayesian logic
 
 	What you should believe depends on what you believed, and on how strongly the evidence discriminates
 
@@ -580,7 +580,7 @@ Simple Bayesian logic
 
 ----------------------------------------------------------------------
 
-Science as a screening test
+EXTRA Science as a screening test
 
 	Treat a study as a test applied to a hypothesis
 
@@ -596,7 +596,7 @@ Science as a screening test
 
 ----------------------------------------------------------------------
 
-But the null is never true!
+EXTRA But the null is never true!
 
 	The null is a \emph{counterfactual}: what would we see if there were nothing to see?
 
@@ -616,7 +616,7 @@ Plausibility in practice
 
 	Ask what is already known about the mechanism
 
-	Prior knowledge is a legitimate part of scientific judgment, even if it isn't part of your P value
+	Prior knowledge is a legitimate part of scientific judgment, even though it isn't part of your P value
 
 ----------------------------------------------------------------------
 
@@ -624,7 +624,7 @@ TSS Multiple comparisons
 
 	If I test 20 things that have no effect at $\alpha=0.05$, the chance of at least one “finding” is 64%
 
-	Every individual test was valid. What went wrong?
+	Every individual test was valid.
 
 	At what level should we control $\alpha$?
 
@@ -654,6 +654,8 @@ Controlling the chance of any error
 
 		Simple, valid, and conservative
 
+		Holm test is slightly more powerful
+
 	Variable-level tests: one test for a multi-parameter variable
 
 		Then ask about particular contrasts
@@ -668,11 +670,11 @@ False discovery rate
 
 		And a weird paradigm:
 
-			my expected FDR over a number of hypothetical experiments is what is controlled
+			Control expected FDR over a number of hypothetical experiments 
 
 	Often used for screens with many things to test: genes, species
 
-		You are choosing what to follow up, not drawing a final conclusion
+		Used for exploratory studies; but you don't really need formal statistics if you're just generating ideas
 
 ----------------------------------------------------------------------
 
@@ -700,7 +702,7 @@ TSEC P-hacking and forking paths
 
 	In practice, the real number of possible analyses is much larger, and often hidden
 
-	This is the multiple-comparison problem without the bookkeeping
+		Scientists make a lot of decisions and don't always realize it
 
 	PRESENT Example: Listening to children's music makes you younger
 
@@ -755,6 +757,8 @@ TSS Model choice
 	Decide how many parameters you can afford, and choose them with scientific judgment
 
 	A lot of standard advice points the wrong way
+
+		Don't make drop terms or make “hypotheses” based on your data
 
 ----------------------------------------------------------------------
 
@@ -846,8 +850,6 @@ Analysis plans
 
 		Deviations are fine, if they are reported
 
-	This course: plan for the projects
-
 ----------------------------------------------------------------------
 
 Journalling
@@ -902,25 +904,21 @@ Reporting results
 
 	Show the data
 
-	Don't throw away information with thresholds: $P=0.049$ and $P=0.051$ are the same result
+	Don't use thresholds to throw away information 
+
+		with thresholds: $P=0.049$ and $P=0.051$ are very similar
 
 ----------------------------------------------------------------------
 
 Clarity language
 
-	More practice with the language from the philosophy unit
-
-	Rewrite sentences from real papers
-
-		“There was no effect of ...”
-
-		“X did not differ between groups, therefore ...”
-
-		“Marginally significant”, “trending towards significance”
+	See philosophy unit
 
 	Say what you saw clearly, and what you didn't
 
-	Claim “small” only when you can clearly see that it is small
+		Both sign and size
+
+	Choose scientifically motivated comparisons in advance
 
 	ADD Dushoff, Kain and Bolker 2019
 
@@ -936,36 +934,6 @@ Significant and not significant
 
 	To compare two effects, estimate the difference
 
-	Exercise: find an example in a recent paper in your field
-
-----------------------------------------------------------------------
-
-Reproducible work
-
-	Scripts, not clicks
-
-	Keep the raw data unchanged
-
-	Someone else (or you, next year) should be able to rerun everything
-
-	This also gives you a record of your forks
-
-----------------------------------------------------------------------
-
-Reading a paper
-
-	What was the unit, and how many were there?
-
-	Was the analysis planned? How many forks and tests were there?
-
-	What power did it have for an effect that matters?
-
-	How plausible was this before the study?
-
-	Is the estimate likely to be exaggerated?
-
-	What do the CIs say?
-
 ----------------------------------------------------------------------
 
 Summary
@@ -975,8 +943,6 @@ Summary
 	Simulate before you collect
 
 	Low power misleads, as well as missing things
-
-	A result depends on what came before it, and on what was filtered out
 
 	Choose your questions and models for scientific reasons
 
