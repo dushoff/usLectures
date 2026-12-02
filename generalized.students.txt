@@ -12,6 +12,8 @@ Overview
 
 	What about response variables?
 
+		Identical variance
+
 	Generalized linear models are the most common extension
 
 ----------------------------------------------------------------------
@@ -56,6 +58,8 @@ Example: Poisson regression
 
 	Poisson regression is a very popular approach for integer “counts”
 
+		Animal behaviours
+
 	The linear predictor $\ell$ is the \emph{log} of the expected (mean) count
 
 		Distribution is Poisson
@@ -73,6 +77,8 @@ Smoking as a response
 		The response is yes (1) or no (0)
 
 	What goes wrong if we use lm?
+
+		Conceptual model (it's not normal)
 
 	Example: smoke.R
 
@@ -114,6 +120,8 @@ Odds and log odds
 
 	If $p = 0.2$?
 
+	Any log odds value can be transformed into a valid probability
+
 ----------------------------------------------------------------------
 
 Logistic curve
@@ -151,6 +159,8 @@ Why log odds?
 	Symmetric: the log odds of not smoking is minus the log odds of smoking
 
 	Effects on the linear scale multiply the odds
+
+		Often makes probabilistic sens
 
 	When $p$ is small, odds $\approx p$
 
