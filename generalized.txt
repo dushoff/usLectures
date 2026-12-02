@@ -79,7 +79,7 @@ Example: Poisson regression
 
 		Distribution is Poisson
 
-	About 90% of glms non-logistic glms
+	About 90% of non-logistic glms
 
 ----------------------------------------------------------------------
 
