@@ -104,6 +104,9 @@ practice.merged: practice.txt practice.students.txt
 
 ######################################################################
 
+## This was an attempt to fit glms and random effects into a single, very-short unit
+## De-conflate -- treat REs as an alternative way of controlling
+## Link to splines and mgcv!
 ## extensions.draft.pdf: extensions.txt extensions.md
 ## extensions.draft.pdf: extensions.txt extensions.students.txt
 ## extensions.draft.pdf: extensions.txt extensions.draft.tex 
@@ -115,6 +118,20 @@ practice.merged: practice.txt practice.students.txt
 ## extensions.merged: extensions.txt extensions.students.txt
 
 ## mv -f extensions.merged extensions.txt ##
+
+######################################################################
+
+## generalized.draft.pdf: generalized.txt generalized.md
+## generalized.draft.pdf: generalized.txt generalized.students.txt
+## generalized.draft.pdf: generalized.txt generalized.draft.tex 
+## generalized.final.pdf: generalized.txt generalized.students.txt
+## generalized.handouts.pdf: generalized.txt
+## generalized.complete.pdf: generalized.txt
+## generalized.handouts.docx: generalized.handouts.tex
+
+## generalized.merged: generalized.txt generalized.students.txt
+
+## mv -f generalized.merged generalized.txt ##
 
 ######################################################################
 
