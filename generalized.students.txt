@@ -1,0 +1,221 @@
+UNIT 6: Generalized linear models
+
+----------------------------------------------------------------------
+
+Overview
+
+	The linear model is a powerful machine
+
+		Accommodates a wide range of predictors
+
+		and interactions
+
+	What about response variables?
+
+	Generalized linear models are the most common extension
+
+----------------------------------------------------------------------
+
+Linear models
+
+	Predictors are combined into a \textbf{linear predictor}
+
+		$\ell = b_0 + b_1 x_1 + b_2 x_2 + \ldots$
+
+	The expected value of the response variable is modeled as $\ell$
+
+		Observations are assumed to be normally distributed
+
+		With constant variance
+
+----------------------------------------------------------------------
+
+Generalized linear models
+
+	Predictors are combined into a \textbf{linear predictor}
+
+		$\ell = b_0 + b_1 x_1 + b_2 x_2 + \ldots$
+
+	The expected value of the response variable is modeled as \emph{a function of} $\ell$
+
+		Observations are assumed to take appropriate shapes
+
+----------------------------------------------------------------------
+
+Example: logistic regression
+
+	Logistic regression is the most popular approach for binary response variables
+
+	The linear predictor $\ell$ is the \emph{log odds} of the probability
+
+	About 90% of glms
+
+----------------------------------------------------------------------
+
+Example: Poisson regression
+
+	Poisson regression is a very popular approach for integer “counts”
+
+	The linear predictor $\ell$ is the \emph{log} of the expected (mean) count
+
+		Distribution is Poisson
+
+	About 90% of glms non-logistic glms
+
+----------------------------------------------------------------------
+
+Smoking as a response
+
+	We used smoking as a \emph{predictor} of lung capacity
+
+	Now ask: which children smoke?
+
+		The response is yes (1) or no (0)
+
+	What goes wrong if we use lm?
+
+	Example: smoke.R
+
+----------------------------------------------------------------------
+
+Constrained responses
+
+	Probabilities are between 0 and 1
+
+	Counts can't be negative
+
+	A straight line will eventually hit a wall
+
+	We want the machine to work on an \textbf{unconstrained} scale
+
+----------------------------------------------------------------------
+
+Link functions
+
+	A \textbf{link function} translates the expected value to an unconstrained scale
+
+		We fit the linear model on that scale
+
+	The \textbf{inverse link} translates back
+
+	How is this different from transforming the data?
+
+----------------------------------------------------------------------
+
+Odds and log odds
+
+	Probability $p$: between 0 and 1
+
+	Odds $p/(1-p)$: between 0 and $\infty$
+
+	Log odds $\log(p/(1-p))$: anything
+
+	If $p = 0.5$, what are the odds and log odds?
+
+	If $p = 0.2$?
+
+----------------------------------------------------------------------
+
+Logistic curve
+
+FIG jdStats/logistic.Rout.pdf
+
+----------------------------------------------------------------------
+
+Exponential curve
+
+FIG jdStats/log.Rout-0.pdf
+
+----------------------------------------------------------------------
+
+Exponential curve
+
+FIG jdStats/log.Rout-1.pdf
+
+----------------------------------------------------------------------
+
+Link functions
+
+	The nomenclature is strange
+
+		Link function would take observation to linear-predictor scale
+
+			Not used!
+
+		Inverse-link function is used instead
+
+----------------------------------------------------------------------
+
+Why log odds?
+
+	Symmetric: the log odds of not smoking is minus the log odds of smoking
+
+	Effects on the linear scale multiply the odds
+
+	When $p$ is small, odds $\approx p$
+
+	Example: smoke.R
+
+----------------------------------------------------------------------
+
+Fitting
+
+	Use glm instead of lm
+
+		Specify a family
+
+		Optionally specify a link function
+
+			binomial family uses log odds by default
+
+			Poisson uses log
+
+----------------------------------------------------------------------
+
+Confidence intervals
+
+	Unlike lm, glm does not have a dead-simple approach for confidence intervals
+
+		Or P values!
+
+	For now, I recommend “profile” confidence intervals, which are implemented in tidy (under broom)
+
+----------------------------------------------------------------------
+
+Variation
+
+	When you have more than one observation per row, glm treats these as independent
+
+	Not a problem for our smoking example (each person smokes or not)
+
+	Would be a problem if we were studying how many mice survive an experiment in each cage
+
+	Always a problem for counts (if you're counting, there could be more than one)
+
+----------------------------------------------------------------------
+
+Easy fix
+
+	In general, it's better to use quasipoisson instead of poisson
+
+		As the family argument
+
+	And better to use quasibinomial when you have grouped binomial observations
+
+	These estimate excess variation and use it to expand confidence intervals
+
+		Or sometimes reduce them!
+
+----------------------------------------------------------------------
+
+Summary
+
+	glm is \emph{almost} a drop-in replacement for lm
+
+	Fitting machines want to work on unconstrained scales
+
+		We accomplish this with link functions
+
+	We transform the predictor to match the data, not the other way around
+
+		Inverse link function is what we actually use

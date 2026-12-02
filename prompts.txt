@@ -7,9 +7,7 @@ Index card
 
 	\emph{On the other side,} write:
 
-		Do we need AI guidelines for the projects?
-
-		What sort would be good? What sort would be bad?
+		How if at all do you hope to use stats in the future?
 
 ----------------------------------------------------------------------
 

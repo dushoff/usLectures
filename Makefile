@@ -122,7 +122,6 @@ practice.merged: practice.txt practice.students.txt
 ######################################################################
 
 ## generalized.draft.pdf: generalized.txt generalized.md
-## generalized.draft.pdf: generalized.txt generalized.students.txt
 ## generalized.draft.pdf: generalized.txt generalized.draft.tex 
 ## generalized.final.pdf: generalized.txt generalized.students.txt
 ## generalized.handouts.pdf: generalized.txt
