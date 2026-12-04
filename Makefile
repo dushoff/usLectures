@@ -199,6 +199,9 @@ Sources += $(wildcard *.quiz)
 ## practice2.aq.csv: practice2.quiz ## midterm 2 practice
 ## practice2.quiz.html: practice2.quiz
 
+## finalPractice.aq.csv: finalPractice.quiz ## final exam practice
+## finalPractice.quiz.html: finalPractice.quiz
+
 ## Code
 Sources += $(wildcard *.py)
 Ignore += *.quiz.html

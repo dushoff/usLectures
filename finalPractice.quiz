@@ -1,0 +1,148 @@
+INTRO Practice for the final exam. This quiz is optional. The questions cover a wide range of topics from the course.
+
+MC A table `birds` has rows for 200 birds, caught at 5 different sites. How many rows will this produce?
+```
+birds |> summarise(wing=mean(wing), .by=site)
+```
+
+1
+
+* 5
+
+200
+
+1000
+
+FF `summarise` collapses each group into a single row. With `.by=site`, there is one group (and so one row) for each site. Without `.by`, there would be just one row.
+
+MC On a _log_ scale, which pair of steps would look the same size?
+
+5 to 10, and 10 to 15
+
+* 5 to 10, and 10 to 20
+
+5 to 10, and 50 to 55
+
+5 to 10, and 10 to 100
+
+FF A log scale shows ratios: going from 5 to 10 and from 10 to 20 are both doublings. On a linear scale, 5 to 10 would look the same as 10 to 15. For ratio data, the log scale is often your friend.
+
+MC You want to know whether a treatment has a positive or a negative effect, and you use α=0.05. If you “spend” half of your α on each direction, you should compare the one-sided P value (in the direction you observed) to:
+
+0.1
+
+0.05
+
+* 0.025
+
+0.01
+
+FF If we checked each direction at 0.05, our total chance of a false alarm would be 0.1. Spending half of α on each direction keeps the total at 0.05. The more common (but equivalent) approach is to multiply the one-sided P value by 2 and compare to 0.05.
+
+MC Which linear-model assumption is usually the _least_ important, especially when you have a lot of data?
+
+Independence
+
+Linearity
+
+Homogeneity of variance
+
+* Normality
+
+FF Thanks to the Central Limit Theorem, there is adding and averaging going on inside the test, so it becomes less sensitive to non-normal residuals when there is more data. Independence is the most important assumption, and the hardest to check.
+
+MC Which of these is a linear model ($y$ is the response, $x$ is the predictor, and other letters are parameters)?
+
+* $y = a + b \log(x)$
+
+$y = a/(b + x)$
+
+$y = a x^b$
+
+$y = a e^{bx}$
+
+FF A linear model has to be linear in the _parameters_: each term is multiplied by a single parameter, and the terms are added together. It doesn't have to be linear in the predictor, so $\log(x)$ (or $x^2$) is fine.
+
+MC A researcher scores tumour size from photographs of mice in a drug experiment. She knows which mice received the drug. What is the main problem?
+
+The sample size will be too small
+
+The tumour sizes will not be normally distributed
+
+* Her knowledge could unconsciously bias her measurements
+
+There is no problem, as long as she is careful
+
+FF Ideally, researchers should know as little as possible about who is in which group, especially when making measurements that involve judgment. People are very good at unconscious bias. Someone else could code the photos, so the person doing the scoring is blinded.
+
+MC All else being equal, if you want your confidence interval to be half as wide, you need about ______ as much data.
+
+twice
+
+* four times
+
+eight times
+
+ten times
+
+FF The standard error goes down with the square root of the sample size, so twice the precision takes four times the data. This is one reason that good design (better measurements, blocking, useful covariates) can be as important as a large sample size.
+
+MC Your study finds P=0.3. A reviewer asks you to calculate “observed power”, using your own estimate as the effect size. This calculation:
+
+Tells you whether your study was well designed
+
+Tells you how likely it is that the effect is real
+
+* Adds no information beyond your P value
+
+Should be done before reporting any result with a high P value
+
+FF Observed power based on your own estimate is just your P value in disguise. Power is useful _before_ a study, using the smallest effect that would matter. After the study, the confidence interval tells you what the study did and didn't see clearly.
+
+MC You test 20 different treatments, none of which has any effect, using α=0.05 for each test. The chance that _at least one_ test gives a significant result is closest to:
+
+1%
+
+5%
+
+* 64%
+
+100%
+
+FF Each test has a 95% chance of not giving a false alarm, so the chance that none of them does is $0.95^{20} \approx 0.36$. Each individual test was valid, but if we are looking at the whole family, we need to think about the scale at which we want to control errors. Better still, focus on a small number of questions.
+
+MC A researcher checks the P value after every 10 patients, and plans to stop the study as soon as P < 0.05. If the treatment has no effect, the chance of eventually getting a significant result is:
+
+* More than 5%, because each check is another chance to cross the line
+
+Exactly 5%, because each test uses α=0.05
+
+Less than 5%, because the sample size is smaller when the study stops
+
+Exactly 5%, as long as the stopping rule is reported
+
+FF Each peek is another chance to cross the line. Stopping rules can be valid, but they need to be planned in advance, and they need to spend α across the checks (as clinical trials do).
+
+MC If the probability of an event is 0.2, the odds are ______, and the log odds are ______.
+
+0.2; positive
+
+0.25; positive
+
+* 0.25; negative
+
+4; negative
+
+FF The odds are $p/(1-p) = 0.2/0.8 = 1/4$. Odds less than 1 mean the event is less likely than not, so the log odds are negative (about $-1.4$). When $p = 0.5$, the odds are 1 and the log odds are 0.
+
+MC You count how many seeds germinate in each of 30 pots, with 20 seeds per pot. Seeds in the same pot share soil, water and light. What is the best way to model this?
+
+A binomial glm, since each seed either germinates or doesn't
+
+* A quasibinomial glm, which estimates the extra variation from sharing a pot
+
+An `lm` of the number of germinated seeds per pot
+
+A Poisson glm of the number of germinated seeds per pot
+
+FF A binomial glm treats each seed as independent, but seeds in the same pot are not. The quasibinomial family estimates the excess variation and uses it to adjust the confidence intervals (usually making them wider). The same logic is why we prefer quasipoisson to Poisson for counts.
