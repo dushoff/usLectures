@@ -21,7 +21,6 @@ Sources += $(wildcard *.txt *.md)
 
 notes.txt:
 
-## Nothing here seems testable 🙁
 ## intro.draft.pdf: intro.txt intro.draft.tex
 ## intro.final.pdf: intro.txt
 ## intro.handouts.pdf: intro.txt
@@ -230,12 +229,14 @@ Sources += $(wildcard *.gv)
 ## lm.asn.md
 
 #### Project assignments
+### Make project groups in usTests, I think
 ## groups.asn.md
 ## project.asn.md
 ## topic.asn.md
 ## analysis.asn.md
 ## report.asn.md
 ## presentation.asn.md
+## peer.asn.md
 
 ######################################################################
 
