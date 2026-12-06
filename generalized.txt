@@ -16,7 +16,7 @@ Overview
 
 		ANS Must be (more or less) continuous
 
-		PENDING Identical variance
+		CONV Identical variance
 
 	Generalized linear models are the most common extension
 
@@ -76,15 +76,13 @@ Example: Poisson regression
 
 		ANS lm can be OK for large counts (can look continuous, like heights)
 
-		PENDING Animal behaviours
+		STUDENTS Animal behaviours
 
 	The linear predictor $\ell$ is the \emph{log} of the expected (mean) count
 
 		Distribution is Poisson
 
 	About 90% of non-logistic glms
-
-	PENDING About 90% of glms non-logistic glms
 
 ----------------------------------------------------------------------
 
@@ -103,8 +101,6 @@ Smoking as a response
 		ANS Variance isn't constant: it's biggest near $p=0.5$
 
 		ANS Residuals can't look normal: the data are only 0s and 1s
-
-		PENDING Conceptual model (it's not normal)
 
 	Example: smoke.R
 
@@ -156,7 +152,7 @@ Odds and log odds
 
 		ANS Odds 1/4; log odds about $-1.4$
 
-	PENDING Any log odds value can be transformed into a valid probability
+	CONV Any log odds value can be transformed into a valid probability
 
 ----------------------------------------------------------------------
 
@@ -200,7 +196,7 @@ Why log odds?
 
 	Effects on the linear scale multiply the odds
 
-		PENDING Often makes probabilistic sens
+		CONV Often makes probabilistic sense
 
 	When $p$ is small, odds $\approx p$
 
